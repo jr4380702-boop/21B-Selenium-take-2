@@ -1,6 +1,8 @@
 import pull_smash_ultimate_stats as stats
 import json
 from tabulate import tabulate
+from itertools import islice
+
 
 def main(filename="smash_data.json"):
     while True:
@@ -13,7 +15,12 @@ def main(filename="smash_data.json"):
 
     for key, value in data.items():
         print(f"{key}")
-        print(tabulate(value, headers="keys"))
+        first_six_dict = dict(islice(value.items(), 6))
+        print(tabulate(first_six_dict.items(), headers=list(
+            first_six_dict.keys()), tablefmt="grid"))
+
 
 if __name__ == "__main__":
     main()
+
+ 
